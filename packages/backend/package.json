@@ -16,7 +16,7 @@
     "blurhash": "^2.0.5",
     "cheerio": "^1.2.0",
     "convex": "^1.50.0",
-    "convex-helpers": "0.1.128",
+    "convex-helpers": "0.1.132",
     "jimp": "^1.6.1",
     "ogie": "^2.1.0",
     "string_decoder": "1.3.0",
