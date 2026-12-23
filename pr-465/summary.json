@@ -1,0 +1,11 @@
+{
+  "pr": "465",
+  "headSha": "6cd78808e45479dd5e34704f8f9df201fdfbb32e",
+  "runUrl": "https://github.com/SanderVerkuil/JigSwap/actions/runs/51357822245",
+  "generatedAt": "2026-12-23T14:43:21.740Z",
+  "coverage": {
+    "domain": 99.18,
+    "backend": 97.78
+  },
+  "bundleGzipBytes": 2403505
+}
