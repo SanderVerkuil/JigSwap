@@ -1,3 +1,4 @@
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator } from "convex/server";
 import type { Id } from "../_generated/dataModel";
 import { query } from "../_generated/server";
@@ -23,7 +24,7 @@ export const listReports = query({
     await requireAdmin(ctx);
 
     const result = await paginateBounded(
-      ctx.db
+      stream(ctx.db, schema)
         .query("reports")
         .withIndex("by_status_created", (q) => q.eq("status", args.status))
         .order("desc"),

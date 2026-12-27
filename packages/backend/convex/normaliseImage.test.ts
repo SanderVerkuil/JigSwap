@@ -364,7 +364,8 @@ describe("decodeUpright decodes only what the guards checked", () => {
     await decodeUpright(original, "jpeg", 1);
 
     expect(decode).toHaveBeenCalledTimes(1);
-    const [input, options] = decode.mock.calls[0];
+    // decodeUpright always hands jimp a Buffer.
+    const [input, options] = decode.mock.calls[0] as [Buffer, unknown];
     expect(new Uint8Array(input)).toEqual(jpegDecodeInput(original));
     // Its JFIF and Exif segments are not.
     expect(input.byteLength).toBeLessThan(original.length);
@@ -395,7 +396,7 @@ describe("decodeUpright decodes only what the guards checked", () => {
     const image = await decodeUpright(animated, "gif", 1);
 
     expect(decode).toHaveBeenCalledTimes(1);
-    expect(new Uint8Array(decode.mock.calls[0][0])).toEqual(
+    expect(new Uint8Array(decode.mock.calls[0][0] as Buffer)).toEqual(
       craftGif(4, 3, gifControl(), gifFrame(4, 3)),
     );
     expect([image.bitmap.width, image.bitmap.height]).toEqual([4, 3]);

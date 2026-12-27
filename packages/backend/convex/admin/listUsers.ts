@@ -1,4 +1,5 @@
 import type { AdminUserView } from "@jigswap/contracts";
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -6,6 +7,7 @@ import { query, type QueryCtx } from "../_generated/server";
 import { requireAdmin } from "../identity/isAdmin";
 import { clampUnpinnedPaginationOpts, paginateBounded } from "../lib/pageSize";
 import { readMemberLibraryCounts } from "../library/memberLibraryCounts";
+import schema from "../schema";
 
 // Admin-only, but the page size is still the client's request (the console asks for 25). A member's
 // library size comes from their counter row, one read however many copies they hold, so a member
@@ -84,7 +86,7 @@ export const listUsers = query({
               clampUnpinnedPaginationOpts(args.paginationOpts, MAX_PAGE_SIZE),
             )
         : await paginateBounded(
-            ctx.db.query("users").order("desc"),
+            stream(ctx.db, schema).query("users").order("desc"),
             args.paginationOpts,
             MAX_PAGE_SIZE,
           );

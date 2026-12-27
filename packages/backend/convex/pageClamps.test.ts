@@ -8,6 +8,7 @@ import {
   clampPaginationOpts,
   clampUnpinnedPaginationOpts,
   keepPinnedEnd,
+  paginateBounded,
   PINNED_PAGE_READ_FACTOR,
 } from "./lib/pageSize";
 import { MAX_NOTIFICATION_PAGE_SIZE } from "./notifications/listMyNotificationViews";
@@ -115,6 +116,18 @@ describe("clampPaginationOpts", () => {
         50,
       ),
     ).toEqual({ numItems: 50, cursor: "a", endCursor: undefined });
+  });
+});
+
+// Convex reads a plain index query's whole interval when it has an endCursor, whatever its
+// maximumRowsRead; only a convex-helpers stream stops at the bound. So the helper takes no other read.
+test("paginateBounded refuses a plain ctx.db read", async () => {
+  await t.run(async (ctx) => {
+    const raw = ctx.db.query("puzzles").order("desc");
+    const opts = { numItems: 1, cursor: null };
+    // @ts-expect-error a plain query isn't a QueryStream
+    const read = () => paginateBounded(raw, opts, 50);
+    expect(read).toBeTypeOf("function");
   });
 });
 

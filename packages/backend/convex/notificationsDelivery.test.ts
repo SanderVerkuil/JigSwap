@@ -20,7 +20,7 @@ const webPushMock = vi.hoisted(() => ({
   setVapidDetails: vi.fn(),
   sendNotification: vi.fn(async () => ({ statusCode: 201 })),
 }));
-vi.mock("web-push", () => ({ default: webPushMock }));
+vi.mock("web-push", () => webPushMock);
 
 const modules = import.meta.glob(["./**/*.{js,ts}", "!./**/*.test.{js,ts}"]);
 

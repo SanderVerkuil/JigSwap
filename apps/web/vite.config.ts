@@ -72,8 +72,9 @@ export default defineConfig({
       // Run SSR and server functions in Dublin, next to the Convex deployment (AWS eu-west-1).
       // Unpinned, Vercel ran them in Washington (iad1): every SSR query crossed the Atlantic and
       // signed-in member data was rendered outside the EU. Nitro writes this into the
-      // function's .vc-config.json.
-      vercel: { functions: { regions: ["dub1"] } },
+      // function's .vc-config.json. The runtime is pinned because nitro 3 otherwise follows the
+      // build machine's Node version.
+      vercel: { functions: { regions: ["dub1"], runtime: "nodejs24.x" } },
     }),
     // Bundle treemap for CI reports, opt-in via ANALYZE=1 so dev/prod builds
     // are untouched. TanStack Start runs one Rollup build per environment;

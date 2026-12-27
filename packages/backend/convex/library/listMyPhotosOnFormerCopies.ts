@@ -1,4 +1,5 @@
 import type { MyPhotoOnFormerCopyView } from "@jigswap/contracts";
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import type { Id } from "../_generated/dataModel";
 import { query } from "../_generated/server";
@@ -10,6 +11,7 @@ import {
   thumbUrlOf,
 } from "../lib/imageModeration/imageSources";
 import { paginateBounded } from "../lib/pageSize";
+import schema from "../schema";
 
 // A page reads at most this many of the member's uploads whatever the client asks for.
 const MAX_PAGE_SIZE = 50;
@@ -34,7 +36,7 @@ export const listMyPhotosOnFormerCopies = query({
   ): Promise<PaginationResult<MyPhotoOnFormerCopyView>> => {
     const me = (await requireMember(ctx)) as unknown as Id<"users">;
     const uploads = await paginateBounded(
-      ctx.db
+      stream(ctx.db, schema)
         .query("ownedPuzzleImages")
         .withIndex("by_uploader", (q) => q.eq("uploaderId", me))
         .order("desc"),

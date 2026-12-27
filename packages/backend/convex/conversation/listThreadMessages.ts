@@ -1,10 +1,12 @@
 import type { ThreadMessageView } from "@jigswap/contracts";
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import { v } from "convex/values";
 import type { Id } from "../_generated/dataModel";
 import { query } from "../_generated/server";
 import { requireMember } from "../identity/requireMember";
 import { paginateBounded } from "../lib/pageSize";
+import schema from "../schema";
 import {
   ownJoinRowsAt,
   readableThreadOf,
@@ -26,7 +28,7 @@ export const listThreadMessages = query({
     const { thread, floor } = await readableThreadOf(ctx, args.threadId, me);
 
     const result = await paginateBounded(
-      ctx.db
+      stream(ctx.db, schema)
         .query("threadMessages")
         .withIndex("by_thread_sent", (q) => {
           const scoped = q.eq("threadAggregateId", args.threadId);

@@ -1,5 +1,6 @@
 import type { AdminPuzzleDefinitionRowView } from "@jigswap/contracts";
 import { puzzleSearchTerm } from "@jigswap/domain";
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import { v } from "convex/values";
 import { query } from "../_generated/server";
@@ -8,6 +9,7 @@ import { adminMemberLabelOf } from "../identity/memberDisplayName";
 import { boxArtUrl } from "../lib/imageModeration/boxArtUrl";
 import { clampUnpinnedPaginationOpts, paginateBounded } from "../lib/pageSize";
 import { definitionTotalsOf } from "../library/definitionStats";
+import schema from "../schema";
 
 // Admin-only, but the page size is still the client's request: each row joins its submitter, its
 // box art and its owner count, so a page holds at most this many (the table asks for 25).
@@ -63,11 +65,11 @@ export const listPuzzleDefinitions = query({
             )
         : await paginateBounded(
             status
-              ? ctx.db
+              ? stream(ctx.db, schema)
                   .query("puzzles")
                   .withIndex("by_status", (q) => q.eq("status", status))
                   .order("desc")
-              : ctx.db.query("puzzles").order("desc"),
+              : stream(ctx.db, schema).query("puzzles").order("desc"),
             args.paginationOpts,
             MAX_PAGE_SIZE,
           );

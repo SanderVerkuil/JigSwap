@@ -1,4 +1,5 @@
-import type { PaginationOptions } from "convex/server";
+import type { QueryStream } from "convex-helpers/server/stream";
+import type { PaginationOptions, PaginationResult } from "convex/server";
 
 // Server-side bounds for client-supplied page sizes (SEC-49). Every public function is directly
 // callable with any arguments, so a `limit` or `numItems` from the client is a request, never a
@@ -32,6 +33,8 @@ export const PINNED_PAGE_READ_FACTOR = 4;
 // max * PINNED_PAGE_READ_FACTOR rows it stops and answers SplitRequired with a splitCursor, which
 // both hooks act on. A client's own smaller maximumRowsRead stands; a larger or non-finite one
 // doesn't. Reads go through paginateBounded, which also keeps the split from losing rows.
+// Only a convex-helpers stream honours that bound: a plain Convex index read with an endCursor reads
+// the whole interval and ignores maximumRowsRead (the backend does, and convex-test since 0.0.73).
 export const clampPaginationOpts = <
   T extends {
     numItems: number;
@@ -84,16 +87,17 @@ export const keepPinnedEnd = <
     ? { ...result, continueCursor: opts.endCursor }
     : result;
 
-// The one way to read a page the paging hooks may pin, from an index or a stream, filtering or not:
-// the client's options are clamped, a pinned read is bounded, and splitting a page that hit the bound
-// loses no row. convex/pageReadsGoThroughTheHelper.test.ts fails on a read that goes around it.
-export const paginateBounded = async <
-  R extends { continueCursor: string; pageStatus?: string | null },
->(
-  read: { paginate: (opts: PaginationOptions) => Promise<R> },
+// The one way to read a page the paging hooks may pin, filtering or not: the client's options are
+// clamped, a pinned read is bounded, and splitting a page that hit the bound loses no row.
+// convex/pageReadsGoThroughTheHelper.test.ts fails on a read that goes around it. It takes a stream
+// (convex-helpers stream()), never a plain ctx.db query: only a stream stops a pinned read at the
+// bound (see clampPaginationOpts). Its cursors are index keys in plain JSON, not Convex's encrypted
+// ones, so a cut or empty page's cursor can name a row its filter left out.
+export const paginateBounded = async <T extends NonNullable<unknown>>(
+  read: QueryStream<T>,
   opts: PaginationOptions,
   max: number,
-): Promise<R> => {
+): Promise<PaginationResult<T>> => {
   const clamped = clampPaginationOpts(opts, max);
   return keepPinnedEnd(await read.paginate(clamped), clamped);
 };

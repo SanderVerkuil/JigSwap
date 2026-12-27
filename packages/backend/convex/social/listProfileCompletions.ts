@@ -1,3 +1,4 @@
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationOptions } from "convex/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -14,6 +15,7 @@ import {
   type CopyViewContext,
 } from "../library/canViewCopy";
 import { resolveCopyCoverUrl } from "../library/resolveCoverUrl";
+import schema from "../schema";
 import { canSeeProfileContent } from "./privacy";
 
 // Where a profile completion row navigates (doc _ids, as the routes parse them).
@@ -116,7 +118,7 @@ export const listProfileCompletions = query({
 });
 
 // Two pagination phases behind one cursor: the member's finished DATED solves (newest first), then
-// their UNDATED ones (newest first). The phase is a cursor prefix ("d:" / "u:") around Convex's own
+// their UNDATED ones (newest first). The phase is a cursor prefix ("d:" / "u:") around the stream's
 // cursor; a null cursor starts the dated phase. Convex allows one `.paginate()` per call, so the
 // page where the dated phase runs out may be short; it hands over to the undated phase with "u:".
 // `endCursor` (sent by the client to keep pages contiguous) is decoded the same way.
@@ -145,16 +147,17 @@ const pageDatedThenUndated = async (
   // Within the dated phase, a page only ends early when the client pinned its end there.
   const datedEnd = !start.undated && end && !end.undated ? end : null;
 
-  const result = await ctx.db
+  // A stream, so a pinned read stops at clampPaginationOpts' bound (see lib/pageSize).
+  const result = await stream(ctx.db, schema)
     .query("completions")
     .withIndex("by_user_completed_end", (q) =>
       q.eq("userId", memberId).eq("isCompleted", true),
     )
     .order("desc")
-    .filter((q) =>
+    .filterWith(async (row) =>
       start.undated
-        ? q.eq(q.field("datePrecision"), "unknown")
-        : q.neq(q.field("datePrecision"), "unknown"),
+        ? row.datePrecision === "unknown"
+        : row.datePrecision !== "unknown",
     )
     .paginate({
       ...opts,

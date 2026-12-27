@@ -126,7 +126,7 @@ jobs:
         # Call the lockfile-installed binary by path, never a `vercel` found on PATH.
         # The deployment URL is the last line of stdout (progress and logs go to stderr).
         run: |
-          url="$("$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --target=preview --yes --logs \
+          url="$("$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --environment=preview --yes --logs \
             --token "$VERCEL_TOKEN" \
             --build-env "JIGSWAP_PREVIEW_BRANCH=$BRANCH_NAME" \
             --meta githubDeployment=1 \
