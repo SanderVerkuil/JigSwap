@@ -19,7 +19,7 @@ const webPushMock = vi.hoisted(() => ({
     ): Promise<{ statusCode: number }> => ({ statusCode: 201 }),
   ),
 }));
-vi.mock("web-push", () => ({ default: webPushMock }));
+vi.mock("web-push", () => webPushMock);
 
 const modules = import.meta.glob(["./**/*.{js,ts}", "!./**/*.test.{js,ts}"]);
 

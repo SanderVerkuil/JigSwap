@@ -2,7 +2,7 @@
 
 import type { NotificationType } from "@jigswap/domain";
 import { v } from "convex/values";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
 import { ingestToAxiom } from "../lib/axiom";
