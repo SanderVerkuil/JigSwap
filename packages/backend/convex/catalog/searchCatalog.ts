@@ -1,5 +1,6 @@
 import type { PuzzleSummaryView } from "@jigswap/contracts";
 import { puzzleSearchTerm } from "@jigswap/domain";
+import { stream } from "convex-helpers/server/stream";
 import {
   paginationOptsValidator,
   type FilterBuilder,
@@ -21,6 +22,7 @@ import {
   publicAvailabilityOf,
 } from "../library/definitionAggregates";
 import { definitionTotalsOf } from "../library/definitionStats";
+import schema from "../schema";
 import { blockedEitherWaySet } from "../social/blocks";
 import { toPuzzleSummaryView } from "./mappers";
 
@@ -106,10 +108,18 @@ export const searchCatalog = query({
           ? []
           : [q.eq(q.field("category"), category)]),
       );
+    // The same facets for the browse stream, which filters in code.
+    const matchesFacets = (row: Doc<"puzzles">) =>
+      row.status === "approved" &&
+      (brand === undefined || row.brand === brand) &&
+      (pieceMin === undefined || row.pieceCount >= pieceMin) &&
+      (pieceMax === undefined || row.pieceCount <= pieceMax) &&
+      (args.difficulty === undefined || row.difficulty === args.difficulty) &&
+      (category === undefined || row.category === category);
 
     // The approved rows a plain browse walks: one brand's, one piece range's, or all of them.
     const approvedRows = () => {
-      const puzzles = ctx.db.query("puzzles");
+      const puzzles = stream(ctx.db, schema).query("puzzles");
       if (brand !== undefined) {
         return puzzles.withIndex("by_status_brand", (q) =>
           q.eq("status", "approved").eq("brand", brand),
@@ -144,7 +154,7 @@ export const searchCatalog = query({
               clampUnpinnedPaginationOpts(args.paginationOpts, MAX_PAGE_SIZE),
             )
         : await paginateBounded(
-            approvedRows().filter(facets),
+            approvedRows().filterWith(async (row) => matchesFacets(row)),
             {
               ...args.paginationOpts,
               maximumRowsRead: SEARCH_CATALOG_ROWS_READ,

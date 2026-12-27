@@ -1,3 +1,4 @@
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -130,16 +131,14 @@ export const getModerationActivity = query({
       return { page: [], isDone: true, continueCursor: "" };
     }
 
-    const actions = ctx.db.query("moderationActions");
+    const actions = stream(ctx.db, schema).query("moderationActions");
     const result = await paginateBounded(
       actorFilter !== undefined
         ? // An admin's own actions are few next to the whole log, so the kind is a filter here.
           actions
             .withIndex("by_actor", (q) => q.eq("actorId", actorFilter))
             .order("desc")
-            .filter((q) =>
-              kind === undefined ? true : q.eq(q.field("kind"), kind),
-            )
+            .filterWith(async (row) => kind === undefined || row.kind === kind)
         : kind !== undefined
           ? actions
               .withIndex("by_kind", (q) => q.eq("kind", kind))

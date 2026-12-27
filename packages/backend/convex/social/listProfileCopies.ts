@@ -1,10 +1,7 @@
-import {
-  paginationOptsValidator,
-  type FilterBuilder,
-  type NamedTableInfo,
-} from "convex/server";
+import { stream } from "convex-helpers/server/stream";
+import { paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
-import type { DataModel, Id } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import { query } from "../_generated/server";
 import { requireMember } from "../identity/requireMember";
 import { paginateBounded } from "../lib/pageSize";
@@ -16,6 +13,7 @@ import {
 import { seesPrivateCopiesOf } from "../library/copyVisibility";
 import { toPublicCopyView } from "../library/mappers";
 import { resolveCopyCoverFields } from "../library/resolveCoverUrl";
+import schema from "../schema";
 import { canSeeProfileContent, seesFullLibrary } from "./privacy";
 
 // A page holds 1 to MAX_PAGE_SIZE copies whatever the client asks for.
@@ -57,36 +55,28 @@ export const listProfileCopies = query({
     const seesPrivate =
       fullLibrary && (await seesPrivateCopiesOf(ctx, viewerId, args.memberId));
 
-    const base = ctx.db
+    const base = stream(ctx.db, schema)
       .query("ownedPuzzles")
       .withIndex("by_owner", (q) => q.eq("ownerId", args.memberId))
       .order("desc");
-    const open = (
-      q: FilterBuilder<NamedTableInfo<DataModel, "ownedPuzzles">>,
-    ) =>
-      q.or(
-        q.eq(q.field("availability.forTrade"), true),
-        q.eq(q.field("availability.forSale"), true),
-        q.eq(q.field("availability.forLend"), true),
-      );
+    const open = (row: Doc<"ownedPuzzles">) =>
+      row.availability.forTrade ||
+      row.availability.forSale ||
+      row.availability.forLend;
     // Mirrors effectiveCopyVisibility's "private" case (not offered + marker + stored private) as
     // its negation, so a mutual follower's pages stay full. canViewCopy below stays the real gate.
-    const notPrivate = (
-      q: FilterBuilder<NamedTableInfo<DataModel, "ownedPuzzles">>,
-    ) =>
-      q.or(
-        open(q),
-        q.neq(q.field("visibilityAuthoritative"), true),
-        q.neq(q.field("visibility"), "private"),
-        q.eq(q.field("heldBy"), viewerId),
-      );
+    const notPrivate = (row: Doc<"ownedPuzzles">) =>
+      open(row) ||
+      row.visibilityAuthoritative !== true ||
+      row.visibility !== "private" ||
+      row.heldBy === viewerId;
     const scoped = !fullLibrary
-      ? base.filter((q) => q.or(open(q), q.eq(q.field("heldBy"), viewerId)))
+      ? base.filterWith(async (row) => open(row) || row.heldBy === viewerId)
       : args.filter === "available"
-        ? base.filter(open)
+        ? base.filterWith(async (row) => open(row))
         : seesPrivate
           ? base
-          : base.filter(notPrivate);
+          : base.filterWith(async (row) => notPrivate(row));
     const result = await paginateBounded(
       scoped,
       args.paginationOpts,

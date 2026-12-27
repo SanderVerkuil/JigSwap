@@ -1,10 +1,12 @@
 import type { NotificationView } from "@jigswap/contracts";
+import { stream } from "convex-helpers/server/stream";
 import { paginationOptsValidator, type PaginationResult } from "convex/server";
 import type { Id } from "../_generated/dataModel";
 import { query } from "../_generated/server";
 import { isAdmin } from "../identity/isAdmin";
 import { requireMember } from "../identity/requireMember";
 import { paginateBounded } from "../lib/pageSize";
+import schema from "../schema";
 import {
   createNotificationViewCache,
   resolveNotificationView,
@@ -23,16 +25,13 @@ export const listMyNotificationViews = query({
     const memberId = await requireMember(ctx);
     const viewerId = memberId as unknown as Id<"users">;
     const result = await paginateBounded(
-      ctx.db
+      stream(ctx.db, schema)
         .query("notifications")
         .withIndex("by_user", (q) => q.eq("userId", viewerId))
         .order("desc")
         // Only the in-app feed: legacy rows without a channel are in-app (see the row mapper).
-        .filter((q) =>
-          q.or(
-            q.eq(q.field("channel"), "inApp"),
-            q.eq(q.field("channel"), undefined),
-          ),
+        .filterWith(
+          async (row) => row.channel === "inApp" || row.channel === undefined,
         ),
       args.paginationOpts,
       MAX_NOTIFICATION_PAGE_SIZE,
