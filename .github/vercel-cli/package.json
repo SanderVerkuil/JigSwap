@@ -3,6 +3,6 @@
   "private": true,
   "description": "The Vercel CLI that .github/workflows/vercel-preview.yml and the production job of convex-deploy.yml run with VERCEL_TOKEN (a bump changes the prod web deploy too). Installed in CI with `npm ci --ignore-scripts` from the integrity-pinned package-lock.json next to this file; kept outside the pnpm workspace so it never enters pnpm-lock.yaml or a workspace install.",
   "dependencies": {
-    "vercel": "62.2.0"
+    "vercel": "69.6.0"
   }
 }
