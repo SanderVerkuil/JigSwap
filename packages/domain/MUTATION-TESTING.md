@@ -64,16 +64,12 @@ See [`stryker.config.json`](./stryker.config.json). Key choices:
   package cwd. The explicit entry makes loading deterministic.
 - **`coverageAnalysis: "perTest"`** — supported by the vitest runner; only re-runs the
   tests that actually cover each mutant.
-- **Vitest 5 runner patch:** `@stryker-mutator/vitest-runner` 10.0.0 builds its per-mutant
-  `testNamePattern` by joining the suite chain with a space, but Vitest 5 matches the
-  chain joined with `' > '`. Unpatched, no test runs against any mutant and every mutant
-  survives (score ~0%). `patches/@stryker-mutator__vitest-runner@10.0.0.patch`
-  (registered under `patchedDependencies` in `pnpm-workspace.yaml`) switches both
-  `collectTestName` copies to `' > '`. Upstream:
-  [stryker-js#6210](https://github.com/stryker-mutator/stryker-js/issues/6210), fix PR
-  [#6214](https://github.com/stryker-mutator/stryker-js/pull/6214). Drop the patch once a
-  runner release includes the fix; pnpm refuses to install when a patch matches no
-  installed version, so a runner bump forces that decision.
+- **Vitest 5 runner:** use `@stryker-mutator/vitest-runner` 10.2.0 or later. 10.0.0 joined
+  the suite chain for its per-mutant `testNamePattern` with a space, while Vitest 5 matches
+  it joined with `' > '`, so no test ran against any mutant and every mutant survived
+  (score ~0%). The fix for
+  [stryker-js#6210](https://github.com/stryker-mutator/stryker-js/issues/6210) shipped in
+  10.2.0, which replaced the pnpm patch this repo carried.
 - **`inPlace: true`** — Stryker mutates the files in `packages/domain` itself and restores
   them afterwards, instead of copying the package to a `.stryker-tmp` sandbox. The sandbox
   path rewrites `tsconfig.json` with the TypeScript compiler API, which TS 7 doesn't ship.
