@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(sort-arrow-sprite.png);
@@ -18,7 +19,18 @@
     
 <body>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1>All files</h1>
         <div class='clearfix'>
             
@@ -37,9 +49,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.82% </span>
+                <span class="strong">98.57% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>1597/1616</span>
+                <span class='fraction'>1661/1685</span>
             </div>
         
             
@@ -62,6 +74,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <div class="pad1">
 <table class="coverage-summary">
 <thead>
@@ -103,7 +116,7 @@
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="22" class="abs high">22/22</td>
 	<td data-value="100" class="pct high">100%</td>
-	<td data-value="34" class="abs high">34/34</td>
+	<td data-value="41" class="abs high">41/41</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="59" class="abs high">59/59</td>
 	</tr>
@@ -162,8 +175,8 @@
 	<td data-value="35" class="abs high">34/35</td>
 	<td data-value="94.44" class="pct high">94.44%</td>
 	<td data-value="18" class="abs high">17/18</td>
-	<td data-value="94.11" class="pct high">94.11%</td>
-	<td data-value="17" class="abs high">16/17</td>
+	<td data-value="95.45" class="pct high">95.45%</td>
+	<td data-value="22" class="abs high">21/22</td>
 	<td data-value="96.96" class="pct high">96.96%</td>
 	<td data-value="33" class="abs high">32/33</td>
 	</tr>
@@ -192,8 +205,8 @@
 	<td data-value="164" class="abs high">163/164</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="83" class="abs high">83/83</td>
-	<td data-value="100" class="pct high">100%</td>
-	<td data-value="69" class="abs high">69/69</td>
+	<td data-value="98.55" class="pct high">98.55%</td>
+	<td data-value="69" class="abs high">68/69</td>
 	<td data-value="99.35" class="pct high">99.35%</td>
 	<td data-value="154" class="abs high">153/154</td>
 	</tr>
@@ -223,7 +236,7 @@
 	<td data-value="90.9" class="pct high">90.9%</td>
 	<td data-value="11" class="abs high">10/11</td>
 	<td data-value="100" class="pct high">100%</td>
-	<td data-value="21" class="abs high">21/21</td>
+	<td data-value="26" class="abs high">26/26</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="36" class="abs high">36/36</td>
 	</tr>
@@ -283,7 +296,7 @@
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="26" class="abs high">26/26</td>
 	<td data-value="100" class="pct high">100%</td>
-	<td data-value="28" class="abs high">28/28</td>
+	<td data-value="35" class="abs high">35/35</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="50" class="abs high">50/50</td>
 	</tr>
@@ -372,8 +385,8 @@
 	<td data-value="57" class="abs high">50/57</td>
 	<td data-value="88.88" class="pct high">88.88%</td>
 	<td data-value="18" class="abs high">16/18</td>
-	<td data-value="80.55" class="pct high">80.55%</td>
-	<td data-value="36" class="abs high">29/36</td>
+	<td data-value="84.78" class="pct high">84.78%</td>
+	<td data-value="46" class="abs high">39/46</td>
 	<td data-value="87.5" class="pct high">87.5%</td>
 	<td data-value="56" class="abs high">49/56</td>
 	</tr>
@@ -402,8 +415,8 @@
 	<td data-value="361" class="abs high">355/361</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="140" class="abs high">140/140</td>
-	<td data-value="99.18" class="pct high">99.18%</td>
-	<td data-value="122" class="abs high">121/122</td>
+	<td data-value="98.36" class="pct high">98.36%</td>
+	<td data-value="122" class="abs high">120/122</td>
 	<td data-value="98.27" class="pct high">98.27%</td>
 	<td data-value="348" class="abs high">342/348</td>
 	</tr>
@@ -417,8 +430,8 @@
 	<td data-value="5" class="abs high">4/5</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="0" class="abs high">0/0</td>
-	<td data-value="100" class="pct high">100%</td>
-	<td data-value="3" class="abs high">3/3</td>
+	<td data-value="66.66" class="pct medium">66.66%</td>
+	<td data-value="3" class="abs medium">2/3</td>
 	<td data-value="80" class="pct high">80%</td>
 	<td data-value="5" class="abs high">4/5</td>
 	</tr>
@@ -432,8 +445,8 @@
 	<td data-value="46" class="abs high">45/46</td>
 	<td data-value="85.71" class="pct high">85.71%</td>
 	<td data-value="14" class="abs high">12/14</td>
-	<td data-value="95" class="pct high">95%</td>
-	<td data-value="20" class="abs high">19/20</td>
+	<td data-value="96" class="pct high">96%</td>
+	<td data-value="25" class="abs high">24/25</td>
 	<td data-value="97.67" class="pct high">97.67%</td>
 	<td data-value="43" class="abs high">42/43</td>
 	</tr>
@@ -492,8 +505,8 @@
 	<td data-value="7" class="abs high">6/7</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="0" class="abs high">0/0</td>
-	<td data-value="100" class="pct high">100%</td>
-	<td data-value="5" class="abs high">5/5</td>
+	<td data-value="80" class="pct high">80%</td>
+	<td data-value="5" class="abs high">4/5</td>
 	<td data-value="85.71" class="pct high">85.71%</td>
 	<td data-value="7" class="abs high">6/7</td>
 	</tr>
@@ -507,8 +520,8 @@
 	<td data-value="38" class="abs high">32/38</td>
 	<td data-value="85.71" class="pct high">85.71%</td>
 	<td data-value="14" class="abs high">12/14</td>
-	<td data-value="88.23" class="pct high">88.23%</td>
-	<td data-value="17" class="abs high">15/17</td>
+	<td data-value="91.3" class="pct high">91.3%</td>
+	<td data-value="23" class="abs high">21/23</td>
 	<td data-value="83.33" class="pct high">83.33%</td>
 	<td data-value="36" class="abs high">30/36</td>
 	</tr>
@@ -583,7 +596,7 @@
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="12" class="abs high">12/12</td>
 	<td data-value="100" class="pct high">100%</td>
-	<td data-value="33" class="abs high">33/33</td>
+	<td data-value="40" class="abs high">40/40</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="44" class="abs high">44/44</td>
 	</tr>
@@ -642,8 +655,8 @@
 	<td data-value="70" class="abs high">60/70</td>
 	<td data-value="83.33" class="pct high">83.33%</td>
 	<td data-value="18" class="abs high">15/18</td>
-	<td data-value="90" class="pct high">90%</td>
-	<td data-value="40" class="abs high">36/40</td>
+	<td data-value="90.19" class="pct high">90.19%</td>
+	<td data-value="51" class="abs high">46/51</td>
 	<td data-value="84.12" class="pct high">84.12%</td>
 	<td data-value="63" class="abs high">53/63</td>
 	</tr>
@@ -702,8 +715,8 @@
 	<td data-value="41" class="abs high">38/41</td>
 	<td data-value="100" class="pct high">100%</td>
 	<td data-value="11" class="abs high">11/11</td>
-	<td data-value="89.28" class="pct high">89.28%</td>
-	<td data-value="28" class="abs high">25/28</td>
+	<td data-value="91.17" class="pct high">91.17%</td>
+	<td data-value="34" class="abs high">31/34</td>
 	<td data-value="92.3" class="pct high">92.3%</td>
 	<td data-value="39" class="abs high">36/39</td>
 	</tr>
@@ -760,17 +773,14 @@
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T03:25:14.906Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2027-01-01T03:34:30.527Z
             </div>
         <script src="prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="sorter.js"></script>
         <script src="block-navigation.js"></script>
+        <script src="tooltip.js"></script>
+        <script src="init.js"></script>
     </body>
 </html>
     

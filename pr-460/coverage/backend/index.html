@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(sort-arrow-sprite.png);
@@ -18,35 +19,46 @@
     
 <body>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1>All files</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">96.18% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>16823/17491</span>
+                <span class='fraction'>16828/17496</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90.32% </span>
+                <span class="strong">90.34% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>10710/11857</span>
+                <span class='fraction'>10732/11879</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">97.57% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>3581/3670</span>
+                <span class='fraction'>3585/3674</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">97.78% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>15454/15804</span>
+                <span class='fraction'>15459/15809</span>
             </div>
         
             
@@ -62,6 +74,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <div class="pad1">
 <table class="coverage-summary">
 <thead>
@@ -125,17 +138,17 @@
 
 <tr>
 	<td class="file high" data-value="convex/catalog"><a href="convex/catalog/index.html">convex/catalog</a></td>
-	<td data-value="96.09" class="pic high">
+	<td data-value="96.11" class="pic high">
 	<div class="chart"><div class="cover-fill" style="width: 96%"></div><div class="cover-empty" style="width: 4%"></div></div>
 	</td>
-	<td data-value="96.09" class="pct high">96.09%</td>
-	<td data-value="923" class="abs high">887/923</td>
-	<td data-value="85.14" class="pct high">85.14%</td>
-	<td data-value="606" class="abs high">516/606</td>
-	<td data-value="98.53" class="pct high">98.53%</td>
-	<td data-value="205" class="abs high">202/205</td>
-	<td data-value="97.59" class="pct high">97.59%</td>
-	<td data-value="833" class="abs high">813/833</td>
+	<td data-value="96.11" class="pct high">96.11%</td>
+	<td data-value="926" class="abs high">890/926</td>
+	<td data-value="85.41" class="pct high">85.41%</td>
+	<td data-value="617" class="abs high">527/617</td>
+	<td data-value="98.55" class="pct high">98.55%</td>
+	<td data-value="207" class="abs high">204/207</td>
+	<td data-value="97.6" class="pct high">97.6%</td>
+	<td data-value="836" class="abs high">816/836</td>
 	</tr>
 
 <tr>
@@ -445,8 +458,8 @@
 	</td>
 	<td data-value="96.59" class="pct high">96.59%</td>
 	<td data-value="1263" class="abs high">1220/1263</td>
-	<td data-value="92.48" class="pct high">92.48%</td>
-	<td data-value="1197" class="abs high">1107/1197</td>
+	<td data-value="92.49" class="pct high">92.49%</td>
+	<td data-value="1199" class="abs high">1109/1199</td>
 	<td data-value="99.23" class="pct high">99.23%</td>
 	<td data-value="262" class="abs high">260/262</td>
 	<td data-value="98.53" class="pct high">98.53%</td>
@@ -609,13 +622,13 @@
 	<div class="chart"><div class="cover-fill" style="width: 97%"></div><div class="cover-empty" style="width: 3%"></div></div>
 	</td>
 	<td data-value="97.64" class="pct high">97.64%</td>
-	<td data-value="1572" class="abs high">1535/1572</td>
-	<td data-value="93.37" class="pct high">93.37%</td>
-	<td data-value="1012" class="abs high">945/1012</td>
-	<td data-value="98.7" class="pct high">98.7%</td>
-	<td data-value="310" class="abs high">306/310</td>
+	<td data-value="1574" class="abs high">1537/1574</td>
+	<td data-value="93.43" class="pct high">93.43%</td>
+	<td data-value="1021" class="abs high">954/1021</td>
+	<td data-value="98.71" class="pct high">98.71%</td>
+	<td data-value="312" class="abs high">308/312</td>
 	<td data-value="99.23" class="pct high">99.23%</td>
-	<td data-value="1430" class="abs high">1419/1430</td>
+	<td data-value="1432" class="abs high">1421/1432</td>
 	</tr>
 
 <tr>
@@ -700,17 +713,14 @@
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T03:29:33.738Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2027-01-01T03:40:26.938Z
             </div>
         <script src="prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="sorter.js"></script>
         <script src="block-navigation.js"></script>
+        <script src="tooltip.js"></script>
+        <script src="init.js"></script>
     </body>
 </html>
     

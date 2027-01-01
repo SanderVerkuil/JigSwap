@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../sort-arrow-sprite.png);
@@ -18,7 +19,18 @@
     
 <body>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../index.html">All files</a> / <a href="index.html">convex/catalog</a> proposalReadModel.ts</h1>
         <div class='clearfix'>
             
@@ -62,6 +74,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -361,31 +374,31 @@ export const currentFieldsFor = async (
   changes: Fields,
 ): Promise&lt;Fields&gt; =&gt; {
   let category: string | undefined;
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (changes.category !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >puzzle.category) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (changes.category !== undefined &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >puzzle.category)</span> {
     const row = <span class="cstat-no" title="statement not covered" >await ctx.db.get(puzzle.category);</span>
 <span class="cstat-no" title="statement not covered" >    category = row?.aggregateId ?? (puzzle.category as string);</span>
   }
   return {
     title: changes.title !== undefined ? puzzle.title : undefined,
     description:
-      changes.description !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.description : u</span>ndefined,
+      changes.description !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.description </span>: undefined,
     brand: changes.brand !== undefined ? puzzle.brand : undefined,
-    publisher: changes.publisher !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.publisher : u</span>ndefined,
+    publisher: changes.publisher !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.publisher </span>: undefined,
     pieceCount:
       changes.pieceCount !== undefined ? puzzle.pieceCount : undefined,
-    artist: changes.artist !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.artist : u</span>ndefined,
-    series: changes.series !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.series : u</span>ndefined,
+    artist: changes.artist !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.artist </span>: undefined,
+    series: changes.series !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.series </span>: undefined,
     barcodes:
       changes.barcodes !== undefined
         ? { ean: puzzle.ean, upc: puzzle.upc, modelNumber: puzzle.modelNumber }
         : undefined,
     dimensions:
-      changes.dimensions !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.dimensions : u</span>ndefined,
-    shape: changes.shape !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.shape : u</span>ndefined,
+      changes.dimensions !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.dimensions </span>: undefined,
+    shape: changes.shape !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.shape </span>: undefined,
     difficulty:
-      changes.difficulty !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.difficulty : u</span>ndefined,
-    category: changes.category !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >category : u</span>ndefined,
-    tags: changes.tags !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.tags : u</span>ndefined,
+      changes.difficulty !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.difficulty </span>: undefined,
+    category: changes.category !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >category </span>: undefined,
+    tags: changes.tags !== undefined ? <span class="branch-0 cbranch-no" title="branch not covered" >puzzle.tags </span>: undefined,
     image:
       changes.image !== undefined
         ? (puzzle.image as string | undefined)
@@ -462,17 +475,14 @@ export const enrichProposal = async (
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T03:29:33.738Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2027-01-01T03:40:26.938Z
             </div>
         <script src="../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../sorter.js"></script>
         <script src="../../block-navigation.js"></script>
+        <script src="../../tooltip.js"></script>
+        <script src="../../init.js"></script>
     </body>
 </html>
     

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../../base.css" />
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
     <style type='text/css'>
         .coverage-summary .sorter {
             background-image: url(../../sort-arrow-sprite.png);
@@ -18,7 +19,18 @@
     
 <body>
 <div class='wrapper'>
+    
     <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
         <h1><a href="../../index.html">All files</a> / <a href="index.html">convex/lib</a> pageSize.ts</h1>
         <div class='clearfix'>
             
@@ -62,6 +74,7 @@
         </template>
     </div>
     <div class='status-line high'></div>
+    
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -162,7 +175,12 @@
 <a name='L97'></a><a href='#L97'>97</a>
 <a name='L98'></a><a href='#L98'>98</a>
 <a name='L99'></a><a href='#L99'>99</a>
-<a name='L100'></a><a href='#L100'>100</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -175,7 +193,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1630x</span>
+<span class="cline-any cline-yes">1636x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -196,6 +214,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">123x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -206,10 +226,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">636x</span>
-<span class="cline-any cline-yes">636x</span>
-<span class="cline-any cline-yes">34x</span>
-<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">640x</span>
+<span class="cline-any cline-yes">640x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -244,7 +264,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">578x</span>
+<span class="cline-any cline-yes">580x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -256,12 +279,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">577x</span>
+<span class="cline-any cline-yes">577x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">575x</span>
-<span class="cline-any cline-yes">575x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { PaginationOptions } from "convex/server";
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import type { QueryStream } from "convex-helpers/server/stream";
+import type { PaginationOptions, PaginationResult } from "convex/server";
 &nbsp;
 // Server-side bounds for client-supplied page sizes (SEC-49). Every public function is directly
 // callable with any arguments, so a `limit` or `numItems` from the client is a request, never a
@@ -295,6 +317,8 @@ export const PINNED_PAGE_READ_FACTOR = 4;
 // max * PINNED_PAGE_READ_FACTOR rows it stops and answers SplitRequired with a splitCursor, which
 // both hooks act on. A client's own smaller maximumRowsRead stands; a larger or non-finite one
 // doesn't. Reads go through paginateBounded, which also keeps the split from losing rows.
+// Only a convex-helpers stream honours that bound: a plain Convex index read with an endCursor reads
+// the whole interval and ignores maximumRowsRead (the backend does, and convex-test since 0.0.73).
 export const clampPaginationOpts = &lt;
   T extends {
     numItems: number;
@@ -347,16 +371,17 @@ export const keepPinnedEnd = &lt;
     ? { ...result, continueCursor: opts.endCursor }
     : result;
 &nbsp;
-// The one way to read a page the paging hooks may pin, from an index or a stream, filtering or not:
-// the client's options are clamped, a pinned read is bounded, and splitting a page that hit the bound
-// loses no row. convex/pageReadsGoThroughTheHelper.test.ts fails on a read that goes around it.
-export const paginateBounded = async &lt;
-  R extends { continueCursor: string; pageStatus?: string | null },
-&gt;(
-  read: { paginate: (opts: PaginationOptions) =&gt; Promise&lt;R&gt; },
+// The one way to read a page the paging hooks may pin, filtering or not: the client's options are
+// clamped, a pinned read is bounded, and splitting a page that hit the bound loses no row.
+// convex/pageReadsGoThroughTheHelper.test.ts fails on a read that goes around it. It takes a stream
+// (convex-helpers stream()), never a plain ctx.db query: only a stream stops a pinned read at the
+// bound (see clampPaginationOpts). Its cursors are index keys in plain JSON, not Convex's encrypted
+// ones, so a cut or empty page's cursor can name a row its filter left out.
+export const paginateBounded = async &lt;T extends NonNullable&lt;unknown&gt;&gt;(
+  read: QueryStream&lt;T&gt;,
   opts: PaginationOptions,
   max: number,
-): Promise&lt;R&gt; =&gt; {
+): Promise&lt;PaginationResult&lt;T&gt;&gt; =&gt; {
   const clamped = clampPaginationOpts(opts, max);
   return keepPinnedEnd(await read.paginate(clamped), clamped);
 };
@@ -366,17 +391,14 @@ export const paginateBounded = async &lt;
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
-                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-11T03:29:33.738Z
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2027-01-01T03:40:26.938Z
             </div>
         <script src="../../prettify.js"></script>
-        <script>
-            window.onload = function () {
-                prettyPrint();
-            };
-        </script>
         <script src="../../sorter.js"></script>
         <script src="../../block-navigation.js"></script>
+        <script src="../../tooltip.js"></script>
+        <script src="../../init.js"></script>
     </body>
 </html>
     
